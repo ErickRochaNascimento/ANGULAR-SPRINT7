@@ -1,59 +1,90 @@
-# LidandoAPI
+# Projeto Sprint 7 — Portal Ford (Angular)
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.19.
+Aplicação Angular do programa Ford `<Enter>` (sprint 7): portal da Ford com login, página inicial e dashboard de veículos, consumindo uma API local com dados de veículos e busca por VIN.
 
-## Development server
+> **Contexto:** Ford `<Enter>` — sprint 7
 
-To start a local development server, run:
+## Sobre
 
-```bash
-ng serve
-```
+O projeto é a evolução em Angular do portal da Ford: o usuário faz login, navega pela página inicial e acessa um dashboard com dados dos veículos. A autenticação é feita contra uma API em `http://localhost:3001` (login) e o dashboard consome os endpoints de veículos dessa mesma API, com busca de um veículo pelo código VIN. As rotas internas são protegidas por um guarda de autenticação.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Funcionalidades
 
-## Code scaffolding
+- Login com autenticação via API (`POST /login`) e guarda de rota (`authGuard`)
+- Página inicial (home) após o login
+- Dashboard de veículos com listagem (`GET /vehicles`)
+- Busca de veículo por VIN (`POST /vehicleData`)
+- Menu e cabeçalho de navegação
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Tecnologias
 
-```bash
-ng generate component component-name
-```
+- Angular 19.2 e TypeScript 5.7
+- Bootstrap 5.3
+- RxJS e Angular Router
+- API local em `http://localhost:3001` (veículos e login)
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Pré-requisitos
 
-```bash
-ng generate --help
-```
+- Node.js 20+ e npm
+- API local rodando em `http://localhost:3001` com os endpoints `/login`, `/vehicles` e `/vehicleData` — a API não está incluída neste repositório
 
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+## Como rodar
 
 ```bash
-ng test
+npm install
+npm start
 ```
 
-## Running end-to-end tests
+O comando `npm start` roda `ng serve`. Por padrão, o Angular CLI serve a aplicação em `http://localhost:4200`.
 
-For end-to-end (e2e) testing, run:
+Rotas da aplicação:
 
-```bash
-ng e2e
+```text
+/login       # tela de login (rota inicial)
+/home        # página inicial (protegida)
+/dashboard   # dashboard de veículos (protegida)
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+## Estrutura
 
-## Additional Resources
+```
+src/
+├── index.html              # título "Projeto Sprint 7", favicon da Ford
+├── main.ts
+├── styles.css
+└── app/
+    ├── app.routes.ts       # login, home e dashboard (com authGuard)
+    ├── app.component.ts
+    ├── components/
+    │   ├── header/
+    │   └── menu/
+    ├── pages/
+    │   ├── login/
+    │   ├── home/
+    │   └── dashboard/
+    ├── services/
+    │   └── auth.service.ts        # login e controle de sessão
+    ├── servicesVeiculos/
+    │   └── dashboard.service.ts   # veículos e busca por VIN
+    ├── models/
+    │   ├── usuario.model.ts
+    │   ├── veiculo.model.ts
+    │   └── vehicleData.model.ts
+    ├── guards/
+    │   └── auth.guard.ts
+    └── utils/
+        └── carroVinInterface.ts
+```
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## Aprendizados / Contexto acadêmico
+
+- Angular com componentes standalone e lazy loading de rotas
+- Guarda de rotas e controle de sessão com `localStorage`/`sessionStorage`
+- Consumo de API REST com `HttpClient` e RxJS
+- Modelagem de dados de veículos (lista e detalhe por VIN)
+
+## Autor
+
+**Erick Rocha Luciano Nascimento** — Análise e Desenvolvimento de Sistemas (IFBA)
+- GitHub: https://github.com/ErickRochaNascimento
+- LinkedIn: https://www.linkedin.com/in/erickrochanascimento
